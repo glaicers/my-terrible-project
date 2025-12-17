@@ -1,0 +1,20 @@
+{% load thumbnail %}
+
+
+<div class="container py-5">
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+     {% for film in films%}
+        <div class="col">
+            <a href="{% url 'films:details' pk=film.pk%}" class="text-decoration-none text-dark">
+            <div class="card h-100 border-0 shadow-sm rounded-4">
+                {% thumbnail film.image "500x700" crop="" as im %}
+                <img src="{{im.url}}" class="card-img-top">
+                {% endthumbnail%}
+                <h5 class="card-title">{{ film.title }}</h5>
+                <p class="card-text">{{ film.rating }}</p>
+            </div>
+            </a>
+        </div>
+     {% endfor %}
+</div>
+</div>
